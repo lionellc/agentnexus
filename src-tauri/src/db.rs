@@ -8,15 +8,18 @@ use crate::{
     control_plane::agent_presets::{
         all_builtin_agent_presets, default_agent_enabled as preset_default_agent_enabled,
     },
+    control_plane::agent_providers::seed_default_official_providers,
     domain::models::{RuntimeFlags, APP_SCOPE_ID},
     error::AppError,
     utils::{now_rfc3339, sha256_hex},
 };
 
+mod agent_provider_migrations;
 mod channel_test_migrations;
 mod model_usage_migrations;
 mod schema;
 
+use agent_provider_migrations::run_agent_provider_tables_migration_once;
 use channel_test_migrations::run_channel_test_tables_migration_once;
 use model_usage_migrations::run_model_usage_tables_migration_once;
 
@@ -86,6 +89,8 @@ fn bootstrap(conn: &Connection) -> Result<(), AppError> {
     run_skill_call_facts_evidence_migration_once(conn)?;
     run_model_usage_tables_migration_once(conn)?;
     run_channel_test_tables_migration_once(conn)?;
+    run_agent_provider_tables_migration_once(conn)?;
+    seed_default_official_providers(conn)?;
 
     Ok(())
 }

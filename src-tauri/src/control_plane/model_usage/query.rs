@@ -170,6 +170,9 @@ mod query_tests {
     #[test]
     fn buckets_use_user_timezone_offset() {
         assert_eq!(day_bucket("2026-04-20T18:30:00Z", 8 * 60), "2026-04-21");
-        assert_eq!(hour_bucket("2026-04-20T18:30:00Z", 8 * 60), "2026-04-21 02:00");
+        assert_eq!(
+            hour_bucket("2026-04-20T18:30:00Z", 8 * 60),
+            "2026-04-21 02:00"
+        );
     }
 }

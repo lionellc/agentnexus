@@ -44,6 +44,8 @@ pub(super) fn query_runs(
             raw_error_excerpt,
             usage_json,
             conversation_json,
+            provider_id,
+            agent_preset_id,
             checks_json,
             rounds_json
          FROM channel_api_test_runs
@@ -52,8 +54,8 @@ pub(super) fn query_runs(
          LIMIT ?2 OFFSET ?3",
     )?;
     let rows = stmt.query_map(params![workspace_id, page_size, offset], |row| {
-        let checks_json: String = row.get(26)?;
-        let rounds_json: String = row.get(27)?;
+        let checks_json: String = row.get(28)?;
+        let rounds_json: String = row.get(29)?;
         let checks =
             serde_json::from_str::<Vec<ChannelApiTestCheck>>(&checks_json).unwrap_or_default();
         let rounds = serde_json::from_str::<Vec<ChannelApiTestRoundResult>>(&rounds_json)
@@ -85,6 +87,8 @@ pub(super) fn query_runs(
             raw_error_excerpt: row.get(23)?,
             usage_json: row.get(24)?,
             conversation_json: row.get(25)?,
+            provider_id: row.get(26)?,
+            agent_preset_id: row.get(27)?,
             checks,
             rounds,
         })

@@ -91,8 +91,14 @@ fn run_model_usage_latency_columns_migration_once(conn: &Connection) -> Result<(
     if exists > 0 {
         return Ok(());
     }
-    add_optional_column(conn, "ALTER TABLE model_call_facts ADD COLUMN total_duration_ms INTEGER")?;
-    add_optional_column(conn, "ALTER TABLE model_call_facts ADD COLUMN first_token_ms INTEGER")?;
+    add_optional_column(
+        conn,
+        "ALTER TABLE model_call_facts ADD COLUMN total_duration_ms INTEGER",
+    )?;
+    add_optional_column(
+        conn,
+        "ALTER TABLE model_call_facts ADD COLUMN first_token_ms INTEGER",
+    )?;
     conn.execute(
         "INSERT INTO migration_meta(key, value, updated_at) VALUES (?1, ?2, ?3)",
         params![

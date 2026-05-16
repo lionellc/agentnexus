@@ -32,6 +32,18 @@ import type {
   AgentRuleRollbackInput,
   AgentRuleSaveResult,
   AgentRuleVersion,
+  AgentProviderCapability,
+  AgentProviderDeleteInput,
+  AgentProviderDeliveryInput,
+  AgentProviderDeliveryPreview,
+  AgentProviderFetchModelsInput,
+  AgentProviderListInput,
+  AgentProviderManualArtifact,
+  AgentProviderModelFetchResult,
+  AgentProviderRecord,
+  AgentProviderReorderInput,
+  AgentProviderTestResult,
+  AgentProviderUpsertInput,
   ChannelApiTestCase,
   ChannelApiTestCaseDeleteInput,
   ChannelApiTestCasesQueryInput,
@@ -151,6 +163,62 @@ export type CommandMap = {
   agent_connection_preview: {
     args: { input: AgentRuleFilePreviewInput };
     result: AgentRuleFilePreviewResult;
+  };
+  agent_provider_capability_matrix: {
+    args: undefined;
+    result: AgentProviderCapability[];
+  };
+  agent_provider_list: {
+    args: { input: AgentProviderListInput };
+    result: AgentProviderRecord[];
+  };
+  agent_provider_get: {
+    args: { input: { id: string } };
+    result: AgentProviderRecord;
+  };
+  agent_provider_upsert: {
+    args: { input: AgentProviderUpsertInput };
+    result: AgentProviderRecord;
+  };
+  agent_provider_delete: {
+    args: { input: AgentProviderDeleteInput };
+    result: { id: string; deleted: boolean };
+  };
+  agent_provider_duplicate: {
+    args: { input: { id: string } };
+    result: AgentProviderRecord;
+  };
+  agent_provider_reorder: {
+    args: { input: AgentProviderReorderInput };
+    result: AgentProviderRecord[];
+  };
+  agent_provider_set_default: {
+    args: { input: { id: string } };
+    result: AgentProviderRecord;
+  };
+  agent_provider_test: {
+    args: { input: { id: string } };
+    result: AgentProviderTestResult;
+  };
+  agent_provider_fetch_models: {
+    args: { input: AgentProviderFetchModelsInput };
+    result: AgentProviderModelFetchResult;
+  };
+  agent_provider_delivery_preview: {
+    args: { input: AgentProviderDeliveryInput };
+    result: AgentProviderDeliveryPreview;
+  };
+  agent_provider_delivery_apply: {
+    args: { input: AgentProviderDeliveryInput };
+    result: { provider: AgentProviderRecord; status: string; errorSummary?: string | null };
+  };
+  agent_provider_delivery_generate_manual_artifact: {
+    args: { input: AgentProviderDeliveryInput };
+    result: { status: string; preview: AgentProviderDeliveryPreview; artifact: AgentProviderManualArtifact };
+  };
+  agent_provider_delivery_verify: {
+    args: { input: AgentProviderDeliveryInput };
+    result: { provider: AgentProviderRecord; status: string; errorSummary?: string | null };
   };
   agent_rule_access_check: {
     args: { input: AgentRuleAccessCheckInput };
@@ -413,4 +481,3 @@ export type CommandMap = {
     result: { workspaceId: string; caseId: string; deleted: boolean };
   };
 };
-

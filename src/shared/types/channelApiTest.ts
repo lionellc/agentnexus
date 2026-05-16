@@ -60,6 +60,8 @@ export interface ChannelApiTestRunInput {
   runMode?: ChannelApiTestRunMode;
   messages?: ChannelApiTestMessage[];
   rounds?: ChannelApiTestRoundInput[];
+  providerId?: string;
+  agentPresetId?: string;
 }
 
 export interface ChannelApiTestRunsQueryInput {
@@ -92,6 +94,8 @@ export interface ChannelApiTestRoundResult {
 export interface ChannelApiTestRunItem {
   id: string;
   workspaceId: string;
+  providerId?: string | null;
+  agentPresetId?: string | null;
   startedAt: string;
   completedAt: string;
   protocol: ChannelApiTestProtocol;

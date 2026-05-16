@@ -1,4 +1,4 @@
-import { Bot, ChartColumn, FlaskConical, LayoutGrid, Settings, Sparkles, Wrench } from "lucide-react";
+import { Bot, ChartColumn, FlaskConical, LayoutGrid, Network, Settings, Sparkles, Wrench } from "lucide-react";
 import type { AppLanguage, MainModule } from "./types";
 
 type SidebarProps = {
@@ -22,6 +22,7 @@ export function Sidebar({
 }: SidebarProps) {
   const isZh = language === "zh-CN";
   const items: Array<{ module: MainModule; label: string; icon: typeof Sparkles }> = [
+    { module: "agentProviders", label: isZh ? "Agent 代理" : "Agent Providers", icon: Network },
     { module: "channelTest", label: isZh ? "渠道 API 测试台" : "Channel API Testbench", icon: FlaskConical },
     { module: "usage", label: isZh ? "模型使用" : "Model Usage", icon: ChartColumn },
     { module: "agents", label: isZh ? "全局 Agent 规则" : "Global Agent Rules", icon: Bot },
