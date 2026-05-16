@@ -122,6 +122,8 @@ fn run_single(
             .map(|message| checks::truncate_text(message, 2_000)),
         usage_json: response.usage.as_ref().map(Value::to_string),
         conversation_json: Some(conversation_json.to_string()),
+        provider_id: input.provider_id.clone(),
+        agent_preset_id: input.agent_preset_id.clone(),
         checks,
         rounds: Vec::new(),
     }
@@ -267,6 +269,8 @@ fn run_followup(
             .map(|message| checks::truncate_text(message, 2_000)),
         usage_json: final_response.usage.as_ref().map(Value::to_string),
         conversation_json: Some(conversation_json.to_string()),
+        provider_id: input.provider_id.clone(),
+        agent_preset_id: input.agent_preset_id.clone(),
         checks,
         rounds,
     }
@@ -376,6 +380,8 @@ fn build_multi_response_record(
             .map(|message| checks::truncate_text(message, 2_000)),
         usage_json: final_response.usage.as_ref().map(Value::to_string),
         conversation_json: Some(conversation_json.to_string()),
+        provider_id: input.provider_id.clone(),
+        agent_preset_id: input.agent_preset_id.clone(),
         checks,
         rounds: Vec::new(),
     }

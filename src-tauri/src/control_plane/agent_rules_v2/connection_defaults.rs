@@ -2,9 +2,7 @@ use std::fs;
 
 use crate::{error::AppError, security::validate_absolute_root_dir};
 
-use super::{
-    normalize::default_agent_root_dir, AgentConnectionSearchDirDto, ConnectionRow,
-};
+use super::{normalize::default_agent_root_dir, AgentConnectionSearchDirDto, ConnectionRow};
 
 pub(super) const SOURCE_MANUAL: &str = "manual";
 pub(super) const SOURCE_INFERRED: &str = "inferred";

@@ -1,4 +1,5 @@
 pub mod agent_presets;
+pub mod agent_providers;
 pub mod agent_rules_v2;
 pub mod channel_test;
 pub mod commands;

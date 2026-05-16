@@ -289,8 +289,8 @@ pub(super) struct VersionBundle {
 #[cfg(test)]
 mod tests {
     use super::{
-        apply::{summarize_apply_status, summarize_refresh_status},
         normalize::{normalize_agent_type, normalize_rule_file, resolve_rule_file_path},
+        status_summary::{summarize_apply_status, summarize_refresh_status},
         AgentRuleApplyRecordDto,
     };
 

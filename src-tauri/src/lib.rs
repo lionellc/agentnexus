@@ -9,6 +9,13 @@ mod utils;
 use std::io;
 use tauri::Manager;
 
+use control_plane::agent_providers::{
+    agent_provider_capability_matrix, agent_provider_delete, agent_provider_delivery_apply,
+    agent_provider_delivery_generate_manual_artifact, agent_provider_delivery_preview,
+    agent_provider_delivery_verify, agent_provider_duplicate, agent_provider_fetch_models,
+    agent_provider_get, agent_provider_list, agent_provider_reorder, agent_provider_set_default,
+    agent_provider_test, agent_provider_upsert,
+};
 use control_plane::agent_rules_v2::{
     agent_connection_delete, agent_connection_list, agent_connection_preview,
     agent_connection_redetect, agent_connection_restore_defaults, agent_connection_toggle,
@@ -82,6 +89,20 @@ pub fn run() {
             agent_connection_redetect,
             agent_connection_restore_defaults,
             agent_connection_preview,
+            agent_provider_capability_matrix,
+            agent_provider_list,
+            agent_provider_get,
+            agent_provider_upsert,
+            agent_provider_delete,
+            agent_provider_duplicate,
+            agent_provider_reorder,
+            agent_provider_set_default,
+            agent_provider_test,
+            agent_provider_fetch_models,
+            agent_provider_delivery_preview,
+            agent_provider_delivery_apply,
+            agent_provider_delivery_generate_manual_artifact,
+            agent_provider_delivery_verify,
             agent_rule_asset_list,
             agent_rule_asset_create,
             agent_rule_asset_delete,

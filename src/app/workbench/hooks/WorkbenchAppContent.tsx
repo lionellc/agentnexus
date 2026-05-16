@@ -29,6 +29,7 @@ import { useWorkbenchPromptsController } from "./useWorkbenchPromptsController";
 import { useWorkbenchSettingsController } from "./useWorkbenchSettingsController";
 import { useWorkbenchChannelTestController } from "./useWorkbenchChannelTestController";
 import { useWorkbenchUsageController } from "./useWorkbenchUsageController";
+import { AgentProvidersModule } from "../../../features/agent-providers/module/AgentProvidersModule";
 import { useWorkbenchSkillsModuleBundle } from "./useWorkbenchSkillsModuleBundle";
 import { useWorkbenchSkillFileHandlers } from "./useWorkbenchSkillFileHandlers";
 import { createWorkbenchPromptActions } from "./useWorkbenchPromptActions";
@@ -914,9 +915,11 @@ export function WorkbenchAppContent() {
           ? usageModuleController.module
           : activeModule === "channelTest"
             ? channelTestModuleController.module
-            : activeModule === "agents"
-              ? agentsModuleController.module
-              : settingsModuleController.module;
+            : activeModule === "agentProviders"
+              ? <AgentProvidersModule l={l} enabledAgentRows={enabledAgentRows} />
+              : activeModule === "agents"
+                ? agentsModuleController.module
+                : settingsModuleController.module;
   const skillOpenModeStatusBar = showSkillOpenModeInStatusBar ? (
     <SkillOpenModeStatusBar
       skillOpenMenuRef={skillOpenMenuRef}

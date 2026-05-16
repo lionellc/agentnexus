@@ -31,16 +31,16 @@ const SIZE_CHARS: &str = "chars";
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-struct ChannelApiTestMessageInput {
-    role: String,
-    content: String,
+pub struct ChannelApiTestMessageInput {
+    pub role: String,
+    pub content: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-struct ChannelApiTestRoundInput {
-    id: String,
-    prompt: String,
+pub struct ChannelApiTestRoundInput {
+    pub id: String,
+    pub prompt: String,
 }
 
 #[derive(Debug, Deserialize)]
@@ -66,19 +66,21 @@ pub struct ChannelApiTestCaseDeleteInput {
 #[derive(Debug, Clone, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ChannelApiTestRunInput {
-    protocol: String,
-    model: String,
-    base_url: String,
-    api_key: String,
-    stream: bool,
-    region: Option<String>,
-    max_tokens: Option<i64>,
-    timeout_ms: Option<i64>,
-    category: String,
-    case_id: String,
-    run_mode: Option<String>,
-    messages: Option<Vec<ChannelApiTestMessageInput>>,
-    rounds: Option<Vec<ChannelApiTestRoundInput>>,
+    pub protocol: String,
+    pub model: String,
+    pub base_url: String,
+    pub api_key: String,
+    pub stream: bool,
+    pub region: Option<String>,
+    pub max_tokens: Option<i64>,
+    pub timeout_ms: Option<i64>,
+    pub category: String,
+    pub case_id: String,
+    pub run_mode: Option<String>,
+    pub messages: Option<Vec<ChannelApiTestMessageInput>>,
+    pub rounds: Option<Vec<ChannelApiTestRoundInput>>,
+    pub provider_id: Option<String>,
+    pub agent_preset_id: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -142,6 +144,8 @@ struct ChannelApiTestRunRecord {
     raw_error_excerpt: Option<String>,
     usage_json: Option<String>,
     conversation_json: Option<String>,
+    provider_id: Option<String>,
+    agent_preset_id: Option<String>,
     checks: Vec<ChannelApiTestCheck>,
     rounds: Vec<ChannelApiTestRoundResult>,
 }
@@ -186,6 +190,19 @@ pub use api::{
     channel_test_case_delete, channel_test_case_upsert, channel_test_cases_list,
     channel_test_query_runs, channel_test_run,
 };
+
+pub(crate) fn run_provider_test_input(
+    state: AppState,
+    input: ChannelApiTestRunInput,
+) -> Result<Value, AppError> {
+    runner::run_and_persist(state, input)
+}
+
+#[cfg(test)]
+mod bedrock_tests;
+
+#[cfg(test)]
+mod persistence_tests;
 
 #[cfg(test)]
 mod tests;

@@ -227,13 +227,15 @@ pub(super) fn persist_run(
             raw_error_excerpt,
             usage_json,
             conversation_json,
+            provider_id,
+            agent_preset_id,
             checks_json,
             rounds_json,
             created_at
         ) VALUES (
             ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10,
             ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18,
-            ?19, ?20, ?21, ?22, ?23, ?24, ?25, ?26, ?27, ?28, ?29
+            ?19, ?20, ?21, ?22, ?23, ?24, ?25, ?26, ?27, ?28, ?29, ?30, ?31
         )",
         params![
             record.id,
@@ -262,6 +264,8 @@ pub(super) fn persist_run(
             record.raw_error_excerpt,
             record.usage_json,
             record.conversation_json,
+            record.provider_id,
+            record.agent_preset_id,
             serde_json::to_string(&record.checks)
                 .map_err(|err| AppError::internal(err.to_string()))?,
             serde_json::to_string(&record.rounds)
@@ -380,6 +384,8 @@ pub(super) fn record_to_value(record: &ChannelApiTestRunRecord) -> Value {
     json!({
         "id": record.id,
         "workspaceId": record.workspace_id,
+        "providerId": record.provider_id,
+        "agentPresetId": record.agent_preset_id,
         "startedAt": record.started_at,
         "completedAt": record.completed_at,
         "protocol": record.protocol,

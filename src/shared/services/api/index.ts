@@ -2,6 +2,7 @@ export { agentConnectionApi } from "./agentConnectionApi";
 export { agentRulesApi } from "./agentRulesApi";
 export {
   channelApiTestApi,
+  agentProviderApi,
   runtimeApi,
   securityApi,
   modelUsageApi,

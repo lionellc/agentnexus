@@ -7,6 +7,18 @@ import type {
   ChannelApiTestCaseDeleteInput,
   ChannelApiTestCasesQueryInput,
   ChannelApiTestCaseUpsertInput,
+  AgentProviderCapability,
+  AgentProviderDeleteInput,
+  AgentProviderDeliveryInput,
+  AgentProviderDeliveryPreview,
+  AgentProviderFetchModelsInput,
+  AgentProviderListInput,
+  AgentProviderManualArtifact,
+  AgentProviderModelFetchResult,
+  AgentProviderRecord,
+  AgentProviderReorderInput,
+  AgentProviderTestResult,
+  AgentProviderUpsertInput,
   ModelUsageDashboardQueryInput,
   ModelUsageDashboardResult,
   ModelUsageRequestLogsQueryInput,
@@ -160,6 +172,37 @@ export const channelApiTestApi = {
     invokeCommand("channel_test_case_upsert", { input: withoutWorkspaceId(input as unknown as Record<string, unknown>) }),
   deleteCase: (input: ChannelApiTestCaseDeleteInput): Promise<{ workspaceId: string; caseId: string; deleted: boolean }> =>
     invokeCommand("channel_test_case_delete", { input: withoutWorkspaceId(input as unknown as Record<string, unknown>) }),
+};
+
+export const agentProviderApi = {
+  capabilityMatrix: (): Promise<AgentProviderCapability[]> =>
+    invokeCommand("agent_provider_capability_matrix"),
+  list: (input: AgentProviderListInput): Promise<AgentProviderRecord[]> =>
+    invokeCommand("agent_provider_list", { input }),
+  get: (id: string): Promise<AgentProviderRecord> =>
+    invokeCommand("agent_provider_get", { input: { id } }),
+  upsert: (input: AgentProviderUpsertInput): Promise<AgentProviderRecord> =>
+    invokeCommand("agent_provider_upsert", { input }),
+  delete: (input: AgentProviderDeleteInput): Promise<{ id: string; deleted: boolean }> =>
+    invokeCommand("agent_provider_delete", { input }),
+  duplicate: (id: string): Promise<AgentProviderRecord> =>
+    invokeCommand("agent_provider_duplicate", { input: { id } }),
+  reorder: (input: AgentProviderReorderInput): Promise<AgentProviderRecord[]> =>
+    invokeCommand("agent_provider_reorder", { input }),
+  setDefault: (id: string): Promise<AgentProviderRecord> =>
+    invokeCommand("agent_provider_set_default", { input: { id } }),
+  test: (id: string): Promise<AgentProviderTestResult> =>
+    invokeCommand("agent_provider_test", { input: { id } }),
+  fetchModels: (input: AgentProviderFetchModelsInput): Promise<AgentProviderModelFetchResult> =>
+    invokeCommand("agent_provider_fetch_models", { input }),
+  deliveryPreview: (input: AgentProviderDeliveryInput): Promise<AgentProviderDeliveryPreview> =>
+    invokeCommand("agent_provider_delivery_preview", { input }),
+  deliveryApply: (input: AgentProviderDeliveryInput): Promise<{ provider: AgentProviderRecord; status: string; errorSummary?: string | null }> =>
+    invokeCommand("agent_provider_delivery_apply", { input }),
+  deliveryGenerateManualArtifact: (input: AgentProviderDeliveryInput): Promise<{ status: string; preview: AgentProviderDeliveryPreview; artifact: AgentProviderManualArtifact }> =>
+    invokeCommand("agent_provider_delivery_generate_manual_artifact", { input }),
+  deliveryVerify: (input: AgentProviderDeliveryInput): Promise<{ provider: AgentProviderRecord; status: string; errorSummary?: string | null }> =>
+    invokeCommand("agent_provider_delivery_verify", { input }),
 };
 
 export const securityApi = {
